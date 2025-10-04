@@ -1,0 +1,74 @@
+// Simple Calculator Program in Java
+// Supports: +, -, *, /
+// Objective: Practice methods and user input handling
+
+import java.util.Scanner;
+
+public class Calculator {
+
+    // Method for addition
+    public static double add(double a, double b) {
+        return a + b;
+    }
+
+    // Method for subtraction
+    public static double subtract(double a, double b) {
+        return a - b;
+    }
+
+    // Method for multiplication
+    public static double multiply(double a, double b) {
+        return a * b;
+    }
+
+    // Method for division (with check for zero)
+    public static double divide(double a, double b) {
+        if (b == 0) {
+            System.out.println("Error: Division by zero is not allowed.");
+            return 0;
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Taking first number as input
+        System.out.print("Enter first number: ");
+        double num1 = sc.nextDouble();
+
+        // Taking operator as input
+        System.out.print("Enter operator (+, -, *, /): ");
+        char operator = sc.next().charAt(0);
+
+        // Taking second number as input
+        System.out.print("Enter second number: ");
+        double num2 = sc.nextDouble();
+
+        double result = 0;
+
+        // Switch-case for operations
+        switch (operator) {
+            case '+':
+                result = add(num1, num2);
+                break;
+            case '-':
+                result = subtract(num1, num2);
+                break;
+            case '*':
+                result = multiply(num1, num2);
+                break;
+            case '/':
+                result = divide(num1, num2);
+                break;
+            default:
+                System.out.println("Invalid operator! Please use +, -, *, or /");
+                System.exit(0);
+        }
+
+        // Displaying result
+        System.out.println("Result: " + result);
+
+        sc.close();
+    }
+}
